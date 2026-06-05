@@ -1,0 +1,1036 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentina Ríos | Estrategia Digital & Diseño</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bg: '#fafaf9',
+                        fg: '#1c1917',
+                        muted: '#78716c',
+                        accent: '#047857',
+                        'accent-light': '#059669',
+                        card: '#ffffff',
+                        border: '#e7e5e4'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg: #fafaf9;
+            --fg: #1c1917;
+            --muted: #78716c;
+            --accent: #047857;
+            --accent-light: #059669;
+            --card: #ffffff;
+            --border: #e7e5e4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--fg);
+            overflow-x: hidden;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--muted);
+        }
+
+        /* Reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+        .reveal-delay-5 { transition-delay: 0.5s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+        /* Hero gradient background */
+        .hero-bg {
+            background: 
+                radial-gradient(ellipse 80% 50% at 20% -20%, rgba(4, 120, 87, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 40% at 80% 100%, rgba(4, 120, 87, 0.06) 0%, transparent 50%),
+                linear-gradient(180deg, var(--bg) 0%, #f5f5f4 100%);
+        }
+
+        /* Subtle grid pattern */
+        .grid-pattern {
+            background-image: 
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0.3;
+        }
+
+        /* Accent line animation */
+        .accent-line {
+            width: 0;
+            transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .accent-line.active {
+            width: 60px;
+        }
+
+        /* Card hover effects */
+        .skill-card {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                        box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .skill-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -12px rgba(28, 25, 23, 0.08);
+        }
+
+        /* Timeline styles */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -29px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--card);
+            border: 2px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+        .timeline-item:hover::before {
+            background: var(--accent);
+            box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.15);
+        }
+
+        /* Metric counter animation */
+        .metric-value {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Button styles */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.15) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -8px rgba(4, 120, 87, 0.4);
+        }
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-secondary:hover {
+            background: var(--fg);
+            color: var(--bg);
+            border-color: var(--fg);
+        }
+
+        /* Focus states */
+        *:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* Nav link hover */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Certification card */
+        .cert-card {
+            transition: all 0.3s ease;
+        }
+        .cert-card:hover {
+            border-color: var(--accent);
+        }
+
+        /* Floating elements */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Stagger children */
+        .stagger-children > * {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .stagger-children.active > *:nth-child(1) { animation: fadeUp 0.6s 0.1s forwards; }
+        .stagger-children.active > *:nth-child(2) { animation: fadeUp 0.6s 0.2s forwards; }
+        .stagger-children.active > *:nth-child(3) { animation: fadeUp 0.6s 0.3s forwards; }
+        .stagger-children.active > *:nth-child(4) { animation: fadeUp 0.6s 0.4s forwards; }
+        .stagger-children.active > *:nth-child(5) { animation: fadeUp 0.6s 0.5s forwards; }
+        .stagger-children.active > *:nth-child(6) { animation: fadeUp 0.6s 0.6s forwards; }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .float-animation,
+            .stagger-children > * {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-bg/80 backdrop-blur-md border-b border-border/50">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="font-display text-xl font-semibold text-fg tracking-tight">VR</a>
+            
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="nav-link text-sm text-muted hover:text-fg transition-colors">Sobre mí</a>
+                <a href="#skills" class="nav-link text-sm text-muted hover:text-fg transition-colors">Competencias</a>
+                <a href="#results" class="nav-link text-sm text-muted hover:text-fg transition-colors">Resultados</a>
+                <a href="#experience" class="nav-link text-sm text-muted hover:text-fg transition-colors">Experiencia</a>
+                <a href="#contact" class="nav-link text-sm text-muted hover:text-fg transition-colors">Contacto</a>
+            </div>
+
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-muted hover:text-fg transition-colors" aria-label="Abrir menú">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-card border-t border-border">
+            <div class="px-6 py-4 space-y-4">
+                <a href="#about" class="block text-sm text-muted hover:text-fg transition-colors">Sobre mí</a>
+                <a href="#skills" class="block text-sm text-muted hover:text-fg transition-colors">Competencias</a>
+                <a href="#results" class="block text-sm text-muted hover:text-fg transition-colors">Resultados</a>
+                <a href="#experience" class="block text-sm text-muted hover:text-fg transition-colors">Experiencia</a>
+                <a href="#contact" class="block text-sm text-muted hover:text-fg transition-colors">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center relative pt-20">
+        <div class="absolute inset-0 grid-pattern pointer-events-none"></div>
+        
+        <div class="max-w-6xl mx-auto px-6 py-20 md:py-32 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <!-- Left content -->
+                <div class="space-y-8">
+                    <div class="reveal">
+                        <span class="inline-flex items-center gap-2 text-xs font-medium tracking-widest uppercase text-accent mb-4">
+                            <span class="w-8 h-px bg-accent"></span>
+                            Estrategia Digital & Diseño
+                        </span>
+                    </div>
+
+                    <h1 class="reveal reveal-delay-1 font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-semibold leading-[1.1] text-fg">
+                        Creo experiencias digitales que generan
+                        <span class="text-accent">resultados medibles</span>
+                    </h1>
+
+                    <p class="reveal reveal-delay-2 text-lg text-muted max-w-lg leading-relaxed">
+                        Especialista en marketing digital y diseño estratégico con más de 8 años transformando marcas y acelerando su crecimiento online.
+                    </p>
+
+                    <div class="reveal reveal-delay-3 flex flex-wrap gap-4 pt-4">
+                        <a href="#contact" class="btn-primary inline-flex items-center gap-2 px-8 py-4 bg-accent text-white font-medium rounded-full">
+                            Iniciar proyecto
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                        <a href="#results" class="btn-secondary inline-flex items-center gap-2 px-8 py-4 border border-border text-fg font-medium rounded-full">
+                            Ver resultados
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right visual -->
+                <div class="reveal reveal-delay-4 relative hidden lg:block">
+                    <div class="relative float-animation">
+                        <!-- Decorative card stack -->
+                        <div class="absolute -top-4 -left-4 w-72 h-96 bg-gradient-to-br from-accent/10 to-transparent rounded-2xl rotate-[-6deg]"></div>
+                        <div class="absolute -top-2 -left-2 w-72 h-96 bg-gradient-to-br from-accent/5 to-transparent rounded-2xl rotate-[-3deg]"></div>
+                        
+                        <div class="relative w-72 h-96 bg-card rounded-2xl shadow-2xl shadow-fg/5 p-8 flex flex-col justify-between border border-border/50">
+                            <div class="space-y-4">
+                                <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-accent">
+                                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                                    </svg>
+                                </div>
+                                <div class="h-3 w-32 bg-fg/10 rounded-full"></div>
+                                <div class="h-2 w-24 bg-fg/5 rounded-full"></div>
+                            </div>
+                            
+                            <div class="space-y-3">
+                                <div class="flex items-end gap-1">
+                                    <div class="w-6 h-12 bg-accent/20 rounded-t"></div>
+                                    <div class="w-6 h-20 bg-accent/30 rounded-t"></div>
+                                    <div class="w-6 h-16 bg-accent/20 rounded-t"></div>
+                                    <div class="w-6 h-28 bg-accent rounded-t"></div>
+                                    <div class="w-6 h-22 bg-accent/70 rounded-t"></div>
+                                </div>
+                                <div class="flex justify-between text-xs text-muted">
+                                    <span>Ene</span>
+                                    <span>Jun</span>
+                                    <span>Dic</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 reveal reveal-delay-5">
+            <div class="flex flex-col items-center gap-2 text-muted">
+                <span class="text-xs tracking-widest uppercase">Scroll</span>
+                <div class="w-px h-12 bg-gradient-to-b from-muted to-transparent"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Value Proposition -->
+    <section id="about" class="py-24 md:py-32 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <div class="lg:sticky lg:top-32">
+                    <div class="reveal">
+                        <span class="text-xs font-medium tracking-widest uppercase text-accent mb-4 block">Propuesta de valor</span>
+                    </div>
+                    <h2 class="reveal reveal-delay-1 font-display text-3xl md:text-4xl lg:text-5xl font-semibold text-fg leading-tight mb-6">
+                        Donde la estrategia encuentra el diseño
+                    </h2>
+                    <div class="reveal reveal-delay-2 accent-line h-0.5 bg-accent mb-8"></div>
+                    <p class="reveal reveal-delay-2 text-muted leading-relaxed mb-6">
+                        Mi enfoque combina análisis de datos riguroso con creatividad estratégica. No creo en soluciones genéricas: cada proyecto es una oportunidad para construir algo único que resuene con tu audiencia.
+                    </p>
+                    <p class="reveal reveal-delay-3 text-muted leading-relaxed">
+                        Desde la conceptualización hasta la ejecución, me enfoco en cada detalle para garantizar que cada elemento contribuya a tus objetivos comerciales.
+                    </p>
+                </div>
+
+                <div class="space-y-6 stagger-children">
+                    <div class="reveal p-6 md:p-8 bg-bg rounded-2xl border border-border/50 group hover:border-accent/30 transition-colors">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-accent/20 transition-colors">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-accent">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <path d="M21 21l-4.35-4.35"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-fg mb-2">Investigación centrada en datos</h3>
+                                <p class="text-sm text-muted leading-relaxed">Análisis profundo de mercado, audiencia y competencia para fundamentar cada decisión estratégica.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal p-6 md:p-8 bg-bg rounded-2xl border border-border/50 group hover:border-accent/30 transition-colors">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-accent/20 transition-colors">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-accent">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                    <path d="M2 17l10 5 10-5"/>
+                                    <path d="M2 12l10 5 10-5"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-fg mb-2">Diseño orientado a conversión</h3>
+                                <p class="text-sm text-muted leading-relaxed">Cada elemento visual está optimizado para guiar al usuario hacia la acción deseada.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal p-6 md:p-8 bg-bg rounded-2xl border border-border/50 group hover:border-accent/30 transition-colors">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-accent/20 transition-colors">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-accent">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-fg mb-2">Resultados medibles y continuos</h3>
+                                <p class="text-sm text-muted leading-relaxed">Implementación de KPIs claros y optimización constante basada en rendimiento real.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Grid -->
+    <section id="skills" class="py-24 md:py-32 bg-bg">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="reveal text-xs font-medium tracking-widest uppercase text-accent mb-4 block">Competencias</span>
+                <h2 class="reveal reveal-delay-1 font-display text-3xl md:text-4xl font-semibold text-fg mb-6">
+                    Herramientas y expertise
+                </h2>
+                <p class="reveal reveal-delay-2 text-muted">
+                    Combinación de habilidades técnicas y visión estratégica para impulsar el crecimiento digital.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+                <!-- Skill cards -->
+                <div class="skill-card reveal p-8 bg-card rounded-2xl border border-border/50">
+                    <div class="w-14 h-14 bg-gradient-to-br from-accent/20 to-accent/5 rounded-2xl flex items-center justify-center mb-6">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-accent">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <path d="M3 9h18"/>
+                            <path d="M9 21V9"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-fg text-lg mb-2">Diseño UI/UX</h3>
+                    <p class="text-sm text-muted leading-relaxed mb-4">Interfaces intuitivas y experiencias de usuario memorables.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs px-3 py-1 bg-bg rounded-full text-muted">Figma</span>
+                        <span class="text-xs px-3 py-1 bg-bg rounded-full text-muted">Adobe XD</span>
+                        <span class="text-xs px-3 py-1 bg-bg rounded-full text-muted">Prototyping</span>
+                    </div>
+                </div>
+
+                <div class="skill-card reveal p-8 bg-card rounded-2xl border border-border/50">
+                    <div class="w-14 h-14 bg-gradient-to-br from-accent/20 to-accent/5 rounded-2xl flex items-center justify-center mb-6">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-accent">
+                            <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+                            <polyline points="3.27,6.96 12,12.01 20.73,6.96"/>
+                            <line x1="12" y1="22.08" x2="12" y2="12"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-fg text-lg mb-2">Marketing Digital</h3>
+                    <p class="text-sm text-muted leading-relaxed mb-4">Estrategias integrales de adquisición y retención de clientes.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs px-3 py-1 bg-bg rounded-full text-muted">SEO/SEM</span>
+                        <span class="text-xs px-3 py-1 bg-bg rounded-full text-muted">Analytics</span>
+                        <span class="text-xs px-3 py-1 bg-bg rounded-full text-muted">CRO</span>
+                    </div>
+                </div>
+
+                <div class="skill-card reveal p-8 bg-card rounded-2xl border border-border/50">
+                    <div class="w-14 h-14 bg-gradient-to-br from-accent/20 to-accent/5 rounded-2xl flex items-center justify-center mb-6">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-accent">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-fg text-lg mb-2">Email Marketing</h3>
+                    <p class="text-sm text-muted leading-relaxed mb-4">Campañas automatizadas con tasas de apertura superiores.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs px-3 py-1 bg-bg rounded-full text-muted">Mailchimp</span>
+                        <span class="text-xs px-3 py-1 bg-bg rounded-full text-muted">Klaviyo</span>
+                        <span class="text-xs px-3 py-1 bg-bg rounded-full text-muted">Automation</span>
+                    </div>
+                </div>
+
+                <div class="skill-card reveal p-8 bg-card rounded-2xl border border-border/50">
+                    <div class="w-14 h-14 bg-gradient-to-br from-accent/20 to-accent/5 rounded-2xl flex items-center justify-center mb-6">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-accent">
+                            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-fg text-lg mb-2">Social Media</h3>
+                    <p class="text-sm text-muted leading-relaxed mb-4">Gestión de comunidades y contenido que genera engagement.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs px-3 py-1 bg-bg rounded-full text-muted">Meta Ads</span>
+                        <span class="text-xs px-3 py-1 bg-bg rounded-full text-muted">LinkedIn</span>
+                        <span class="text-xs px-3 py-1 bg-bg rounded-full text-muted">Content</span>
+                    </div>
+                </div>
+
+                <div class="skill-card reveal p-8 bg-card rounded-2xl border border-border/50">
+                    <div class="w-14 h-14 bg-gradient-to-br from-accent/20 to-accent/5 rounded-2xl flex items-center justify-center mb-6">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-accent">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-fg text-lg mb-2">Data Analytics</h3>
+                    <p class="text-sm text-muted leading-relaxed mb-4">Interpretación de datos para decisiones informadas.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs px-3 py-1 bg-bg rounded-full text-muted">GA4</span>
+                        <span class="text-xs px-3 py-1 bg-bg rounded-full text-muted">Looker</span>
+                        <span class="text-xs px-3 py-1 bg-bg rounded-full text-muted">Dashboards</span>
+                    </div>
+                </div>
+
+                <div class="skill-card reveal p-8 bg-card rounded-2xl border border-border/50">
+                    <div class="w-14 h-14 bg-gradient-to-br from-accent/20 to-accent/5 rounded-2xl flex items-center justify-center mb-6">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-accent">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                            <polyline points="2 17 12 22 22 17"/>
+                            <polyline points="2 12 12 17 22 12"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-fg text-lg mb-2">Brand Strategy</h3>
+                    <p class="text-sm text-muted leading-relaxed mb-4">Construcción de identidades de marca coherentes y memorables.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs px-3 py-1 bg-bg rounded-full text-muted">Positioning</span>
+                        <span class="text-xs px-3 py-1 bg-bg rounded-full text-muted">Voice</span>
+                        <span class="text-xs px-3 py-1 bg-bg rounded-full text-muted">Guidelines</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results / Metrics Section -->
+    <section id="results" class="py-24 md:py-32 bg-fg text-white relative overflow-hidden">
+        <!-- Background decoration -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-accent rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 left-0 w-80 h-80 bg-accent rounded-full blur-3xl -translate-x-1/2 translate-y-1/2"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="reveal text-xs font-medium tracking-widest uppercase text-accent-light mb-4 block">Impacto comprobado</span>
+                <h2 class="reveal reveal-delay-1 font-display text-3xl md:text-4xl font-semibold mb-6">
+                    Resultados que hablan por sí mismos
+                </h2>
+                <p class="reveal reveal-delay-2 text-white/60">
+                    Métricas reales de proyectos recientes que demuestran el valor de una estrategia bien ejecutada.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 stagger-children">
+                <div class="reveal text-center p-8 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10">
+                    <div class="metric-value font-display text-4xl md:text-5xl font-bold text-accent-light mb-2" data-target="340">0</div>
+                    <div class="text-sm text-white/60">% ROI promedio</div>
+                </div>
+
+                <div class="reveal text-center p-8 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10">
+                    <div class="metric-value font-display text-4xl md:text-5xl font-bold text-accent-light mb-2" data-target="2.5">0</div>
+                    <div class="text-sm text-white/60">M+ en revenue generado</div>
+                </div>
+
+                <div class="reveal text-center p-8 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10">
+                    <div class="metric-value font-display text-4xl md:text-5xl font-bold text-accent-light mb-2" data-target="89">0</div>
+                    <div class="text-sm text-white/60">% satisfacción cliente</div>
+                </div>
+
+                <div class="reveal text-center p-8 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10">
+                    <div class="metric-value font-display text-4xl md:text-5xl font-bold text-accent-light mb-2" data-target="47">0</div>
+                    <div class="text-sm text-white/60">proyectos entregados</div>
+                </div>
+            </div>
+
+            <!-- Featured achievement -->
+            <div class="reveal mt-16 p-8 md:p-12 bg-gradient-to-r from-accent/20 to-transparent rounded-3xl border border-white/10">
+                <div class="grid md:grid-cols-3 gap-8 items-center">
+                    <div class="md:col-span-2">
+                        <span class="inline-block text-xs font-medium tracking-widest uppercase text-accent-light mb-4">Caso destacado</span>
+                        <h3 class="font-display text-2xl md:text-3xl font-semibold mb-4">Rediseño e-commerce para TechStore</h3>
+                        <p class="text-white/60 leading-relaxed mb-6">
+                            Transformación completa de la experiencia de compra digital, implementando una nueva arquitectura de información, optimización de checkout y estrategia de contenido personalizada.
+                        </p>
+                        <div class="flex flex-wrap gap-6 text-sm">
+                            <div>
+                                <span class="text-accent-light font-semibold">+187%</span>
+                                <span class="text-white/40 ml-2">conversión</span>
+                            </div>
+                            <div>
+                                <span class="text-accent-light font-semibold">-42%</span>
+                                <span class="text-white/40 ml-2">abandono carrito</span>
+                            </div>
+                            <div>
+                                <span class="text-accent-light font-semibold">+64%</span>
+                                <span class="text-white/40 ml-2">AOV</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:flex justify-end">
+                        <div class="w-48 h-48 bg-white/5 rounded-2xl flex items-center justify-center">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" class="text-accent-light/30">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience" class="py-24 md:py-32 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid lg:grid-cols-12 gap-16">
+                <div class="lg:col-span-4">
+                    <div class="lg:sticky lg:top-32">
+                        <span class="reveal text-xs font-medium tracking-widest uppercase text-accent mb-4 block">Trayectoria</span>
+                        <h2 class="reveal reveal-delay-1 font-display text-3xl md:text-4xl font-semibold text-fg mb-6">
+                            Experiencia profesional
+                        </h2>
+                        <p class="reveal reveal-delay-2 text-muted leading-relaxed">
+                            Más de 8 años liderando proyectos digitales para empresas de diversos sectores, desde startups hasta corporaciones multinacionales.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8">
+                    <div class="relative pl-8 border-l-2 border-border/50 space-y-12">
+                        <!-- Timeline item 1 -->
+                        <div class="timeline-item reveal relative">
+                            <div class="ml-4">
+                                <span class="text-xs font-medium text-accent tracking-wide">2021 — Presente</span>
+                                <h3 class="font-semibold text-fg text-lg mt-1 mb-1">Directora de Estrategia Digital</h3>
+                                <p class="text-sm text-muted mb-3">Nexus Agency · Madrid</p>
+                                <p class="text-sm text-muted leading-relaxed">
+                                    Liderazgo del equipo de 12 especialistas en marketing digital. Desarrollo de estrategias integrales para clientes enterprise con presupuestos superiores a 500K anuales.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Timeline item 2 -->
+                        <div class="timeline-item reveal relative">
+                            <div class="ml-4">
+                                <span class="text-xs font-medium text-accent tracking-wide">2018 — 2021</span>
+                                <h3 class="font-semibold text-fg text-lg mt-1 mb-1">Senior UX Designer</h3>
+                                <p class="text-sm text-muted mb-3">Digital Ventures · Barcelona</p>
+                                <p class="text-sm text-muted leading-relaxed">
+                                    Diseño de productos digitales para fintech y healthtech. Implementación de sistemas de design thinking que redujeron time-to-market en un 35%.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Timeline item 3 -->
+                        <div class="timeline-item reveal relative">
+                            <div class="ml-4">
+                                <span class="text-xs font-medium text-accent tracking-wide">2016 — 2018</span>
+                                <h3 class="font-semibold text-fg text-lg mt-1 mb-1">Marketing Manager</h3>
+                                <p class="text-sm text-muted mb-3">StartupLab · Valencia</p>
+                                <p class="text-sm text-muted leading-relaxed">
+                                    Gestión integral de marketing para portfolio de 8 startups. Crecimiento promedio de 280% en usuarios adquiridos durante mi gestión.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Timeline item 4 -->
+                        <div class="timeline-item reveal relative">
+                            <div class="ml-4">
+                                <span class="text-xs font-medium text-accent tracking-wide">2014 — 2016</span>
+                                <h3 class="font-semibold text-fg text-lg mt-1 mb-1">Especialista en Performance Marketing</h3>
+                                <p class="text-sm text-muted mb-3">MediaGroup · Madrid</p>
+                                <p class="text-sm text-muted leading-relaxed">
+                                    Gestión de campañas PPC y social ads con presupuesto mensual de 200K. Optimización continua alcanzando ROAS promedio de 450%.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="education" class="py-24 md:py-32 bg-bg">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="reveal text-xs font-medium tracking-widest uppercase text-accent mb-4 block">Formación</span>
+                <h2 class="reveal reveal-delay-1 font-display text-3xl md:text-4xl font-semibold text-fg mb-6">
+                    Certificaciones y educación continua
+                </h2>
+                <p class="reveal reveal-delay-2 text-muted">
+                    Compromiso permanente con el aprendizaje y la actualización profesional.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+                <div class="cert-card reveal p-6 bg-card rounded-2xl border border-border/50">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-fg rounded-xl flex items-center justify-center shrink-0">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-fg text-sm mb-1">Google Analytics 4 Certified</h3>
+                            <p class="text-xs text-muted">Google · 2024</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cert-card reveal p-6 bg-card rounded-2xl border border-border/50">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-fg rounded-xl flex items-center justify-center shrink-0">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-fg text-sm mb-1">Meta Blueprint Certified</h3>
+                            <p class="text-xs text-muted">Meta · 2023</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cert-card reveal p-6 bg-card rounded-2xl border border-border/50">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-fg rounded-xl flex items-center justify-center shrink-0">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-fg text-sm mb-1">HubSpot Inbound Marketing</h3>
+                            <p class="text-xs text-muted">HubSpot Academy · 2023</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cert-card reveal p-6 bg-card rounded-2xl border border-border/50">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-fg rounded-xl flex items-center justify-center shrink-0">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-fg text-sm mb-1">UX Design Professional</h3>
+                            <p class="text-xs text-muted">Google UX Certificate · 2022</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cert-card reveal p-6 bg-card rounded-2xl border border-border/50">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-fg rounded-xl flex items-center justify-center shrink-0">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-fg text-sm mb-1">MBA Digital Business</h3>
+                            <p class="text-xs text-muted">IE Business School · 2020</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cert-card reveal p-6 bg-card rounded-2xl border border-border/50">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-fg rounded-xl flex items-center justify-center shrink-0">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-fg text-sm mb-1">Grado en Publicidad</h3>
+                            <p class="text-xs text-muted">Universidad Complutense · 2014</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="contact" class="py-24 md:py-32 bg-white relative overflow-hidden">
+        <div class="absolute inset-0 grid-pattern pointer-events-none opacity-20"></div>
+        
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <div class="text-center">
+                <span class="reveal text-xs font-medium tracking-widest uppercase text-accent mb-4 block">Contacto</span>
+                <h2 class="reveal reveal-delay-1 font-display text-3xl md:text-5xl font-semibold text-fg mb-6 leading-tight">
+                    Hablemos de tu próximo<br>proyecto digital
+                </h2>
+                <p class="reveal reveal-delay-2 text-muted text-lg max-w-xl mx-auto mb-10">
+                    Cada gran colaboración comienza con una conversación. Cuéntame tus objetivos y exploremos cómo puedo ayudarte a alcanzarlos.
+                </p>
+
+                <div class="reveal reveal-delay-3 flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                    <a href="mailto:hola@valentinar.io" class="btn-primary inline-flex items-center gap-3 px-10 py-5 bg-accent text-white font-medium rounded-full text-lg">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                        hola@valentinar.io
+                    </a>
+                </div>
+
+                <!-- Social links -->
+                <div class="reveal reveal-delay-4 flex items-center justify-center gap-6">
+                    <a href="#" class="group flex items-center gap-2 text-muted hover:text-fg transition-colors" aria-label="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="group-hover:-translate-y-0.5 transition-transform">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                        <span class="text-sm">LinkedIn</span>
+                    </a>
+                    <a href="#" class="group flex items-center gap-2 text-muted hover:text-fg transition-colors" aria-label="Twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="group-hover:-translate-y-0.5 transition-transform">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                        <span class="text-sm">X / Twitter</span>
+                    </a>
+                    <a href="#" class="group flex items-center gap-2 text-muted hover:text-fg transition-colors" aria-label="Dribbble">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="group-hover:-translate-y-0.5 transition-transform">
+                            <path d="M12 24C5.385 24 0 18.615 0 12S5.385 0 12 0s12 5.385 12 12-5.385 12-12 12zm10.12-10.358c-.35-.11-3.17-.953-6.384-.438 1.34 3.684 1.887 6.684 1.992 7.308 2.3-1.555 3.936-4.02 4.395-6.87zm-6.115 7.808c-.153-.9-.75-4.032-2.19-7.77l-.066.02c-5.79 2.015-7.86 6.025-8.04 6.4 1.73 1.358 3.92 2.166 6.29 2.166 1.42 0 2.77-.29 4-.81zm-11.62-2.58c.232-.4 3.045-5.055 8.332-6.765.135-.045.27-.084.405-.12-.26-.585-.54-1.167-.832-1.74C7.17 11.775 2.206 11.71 1.756 11.7l-.004.312c0 2.633.998 5.037 2.634 6.855zm-2.42-8.955c.46.008 4.683.026 9.477-1.248-1.698-3.018-3.53-5.558-3.8-5.928-2.868 1.35-5.01 3.99-5.676 7.17zM9.6 2.052c.282.38 2.145 2.914 3.822 6 3.645-1.365 5.19-3.44 5.373-3.702-1.81-1.61-4.19-2.586-6.795-2.586-.825 0-1.63.1-2.4.285zm10.335 3.483c-.218.29-1.91 2.493-5.724 4.04.24.49.47.985.68 1.486.08.18.15.36.22.53 3.41-.43 6.8.26 7.14.33-.02-2.42-.88-4.64-2.31-6.38z"/>
+                        </svg>
+                        <span class="text-sm">Dribbble</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-fg text-white/40">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-sm">2024 Valentina Ríos. Todos los derechos reservados.</p>
+                <p class="text-sm">Hecho con intención y precisión.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize variables first
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const reveals = document.querySelectorAll('.reveal');
+        const accentLines = document.querySelectorAll('.accent-line');
+        const staggerContainers = document.querySelectorAll('.stagger-children');
+        const metricElements = document.querySelectorAll('.metric-value');
+        
+        let metricsAnimated = false;
+
+        // Check for reduced motion preference
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Mobile menu toggle
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                const isExpanded = !mobileMenu.classList.contains('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', isExpanded);
+            });
+
+            // Close menu when clicking links
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        // Intersection Observer for reveal animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Trigger metric counting when results section is visible
+                    if (entry.target.closest('#results') && !metricsAnimated) {
+                        animateMetrics();
+                        metricsAnimated = true;
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all reveal elements
+        reveals.forEach(el => revealObserver.observe(el));
+        accentLines.forEach(el => revealObserver.observe(el));
+        staggerContainers.forEach(el => revealObserver.observe(el));
+
+        // Metric counter animation
+        function animateMetrics() {
+            if (prefersReducedMotion) {
+                // Show final values immediately if reduced motion is preferred
+                metricElements.forEach(el => {
+                    const target = parseFloat(el.dataset.target);
+                    el.textContent = target % 1 === 0 ? target : target.toFixed(1);
+                });
+                return;
+            }
+
+            metricElements.forEach(el => {
+                const target = parseFloat(el.dataset.target);
+                const duration = 2000;
+                const startTime = performance.now();
+                
+                function updateCounter(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    
+                    // Easing function
+                    const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+                    const current = target * easeOutQuart;
+                    
+                    if (target % 1 === 0) {
+                        el.textContent = Math.round(current);
+                    } else {
+                        el.textContent = current.toFixed(1);
+                    }
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCounter);
+                    }
+                }
+                
+                requestAnimationFrame(updateCounter);
+            });
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    const navHeight = 80;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: prefersReducedMotion ? 'auto' : 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        const nav = document.querySelector('nav');
+        let lastScrollY = window.scrollY;
+
+        function updateNavBackground() {
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-sm');
+            } else {
+                nav.classList.remove('shadow-sm');
+            }
+            lastScrollY = window.scrollY;
+        }
+
+        window.addEventListener('scroll', updateNavBackground, { passive: true });
+        updateNavBackground();
+
+        // Initial trigger for elements in viewport on load
+        setTimeout(() => {
+            reveals.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    el.classList.add('active');
+                }
+            });
+            
+            staggerContainers.forEach(container => {
+                const rect = container.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    container.classList.add('active');
+                }
+            });
+        }, 100);
+    </script>
+</body>
+</html>
+```
